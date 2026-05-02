@@ -1,0 +1,72 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Repository {
+  id           String           @id @default(cuid())
+  githubRepoId String           @unique
+  nombre       String
+  owner        String
+  lenguaje     String           // "javascript" | "typescript" | "python"
+  activo       Boolean          @default(true)
+  commits      CommitAnalysis[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([owner])
+  @@index([activo])
+}
+
+model CommitAnalysis {
+  id                   String          @id @default(cuid())
+  repositoryId         String
+  repository           Repository      @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  commitSha            String          @unique
+  commitMessage        String
+  autor                String
+  branch               String
+  archivos_modificados Json            // Array of modified file paths
+  tests_generados      Int             @default(0)
+  tests_ejecutados     Int?            // NEW: Total tests executed
+  tests_pasados        Int?            // NEW: Tests that passed
+  tests_fallados       Int?            // NEW: Tests that failed
+  tiempo_ejecucion_ms  Int?            // NEW: Test execution time
+  cobertura_estimada   Float           @default(0)
+  cobertura_real       Float?          // NEW: Real coverage from test execution
+  pr_url               String?
+  pr_numero            Int?
+  estado               String          @default("procesando") // procesando | completado | error | skipped
+  tiempoMs             Int?
+  riesgo_maximo        String?         // critico | alto | medio | bajo
+  razon_skip           String?         // Why was it skipped (if applicable)
+  fileScores           FileRiskScore[]
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  
+  @@index([repositoryId])
+  @@index([estado])
+  @@index([createdAt])
+  @@index([commitSha])
+}
+
+model FileRiskScore {
+  id                 String         @id @default(cuid())
+  commitAnalysisId   String
+  commitAnalysis     CommitAnalysis @relation(fields: [commitAnalysisId], references: [id], onDelete: Cascade)
+  nombre_archivo     String
+  riesgo             String         // "critico" | "alto" | "medio" | "bajo"
+  lineas_modificadas Int            @default(0)
+  dependencias       Int            @default(0)
+  tests_previos      Int            @default(0)
+  tests_generados    Int            @default(0)
+  razon_riesgo       String
+  createdAt          DateTime       @default(now())
+  
+  @@index([commitAnalysisId])
+  @@index([riesgo])
+}
