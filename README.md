@@ -2,7 +2,7 @@
 
 **AI-Powered Selective Test Generation for GitHub Commits**
 
-QABOB is an intelligent AI agent that analyzes every commit in your GitHub repository, assesses risk using a two-phase approach, and automatically generates professional-grade unit tests only when they add real value—using IBM watsonx.ai Granite 8B Code.
+QABOB is an intelligent AI agent that analyzes every commit in your GitHub repository, assesses risk using a two-phase approach, and automatically generates professional-grade unit tests only when they add real value — using IBM watsonx.ai Granite 8B Code.
 
 [![Built with IBM watsonx.ai](https://img.shields.io/badge/Built%20with-IBM%20watsonx.ai-blue)](https://www.ibm.com/watsonx)
 [![Powered by IBM BOB](https://img.shields.io/badge/Powered%20by-IBM%20BOB-green)](https://www.ibm.com/bob)
@@ -14,19 +14,22 @@ QABOB is an intelligent AI agent that analyzes every commit in your GitHub repos
 
 Traditional automated testing tools generate tests for **everything**, leading to:
 
-- **High costs**: $30-50/month for unnecessary AI calls
 - **Noise**: PRs for trivial changes (CSS, configs, docs)
 - **Wasted time**: Reviewing tests that don't add value
 - **Low adoption**: Developers disable noisy tools
 
 **The real question isn't "Can we generate tests?" but "Should we?"**
 
+---
+
 ## 💡 The Solution: Intelligent Selection
 
 QABOB doesn't generate tests for every commit. Instead, it uses a **two-phase intelligent selection system**:
 
 ### Phase 1: Risk Assessment (Algorithmic, Zero Cost)
+
 Analyzes **ALL** files using pattern matching and heuristics:
+
 - Critical keywords: `payment`, `auth`, `security`, `password`, `token`
 - Code complexity: Lines modified, dependencies
 - Existing coverage: Test count and quality
@@ -35,7 +38,9 @@ Analyzes **ALL** files using pattern matching and heuristics:
 **Decision:** Skip if all files are LOW risk → **No AI calls, no cost**
 
 ### Phase 2: Selective Generation (AI-Powered, Only When Needed)
+
 Generates tests **ONLY** for MEDIUM+ risk files using:
+
 - IBM watsonx.ai Granite 8B Code (specialized for code)
 - Senior QE-level prompts
 - Automatic test execution and validation
@@ -43,7 +48,6 @@ Generates tests **ONLY** for MEDIUM+ risk files using:
 
 **Result:**
 - ⚡ **50-70% fewer AI calls** vs generating for everything
-- 💰 **80% cost reduction** ($6/month vs $30/month)
 - 🎯 **100% signal-to-noise ratio** (only valuable tests)
 - ⚡ **3x faster** than GPT-4 (2-3s vs 5-8s per file)
 
@@ -76,7 +80,7 @@ GitHub Commit
     ↓
 ┌─────────────────────────────────────┐
 │  Phase 2: Test Generation           │
-│  (AI-Powered, 15-30s, ~$0.20)       │
+│  (AI-Powered, 15-30s)               │
 │                                     │
 │  • watsonx.ai Granite 8B Code       │
 │  • Senior QE prompts                │
@@ -112,7 +116,6 @@ GitHub Commit
 
 **Testing & Validation**
 - Jest (JavaScript/TypeScript)
-- Pytest (Python)
 - Isolated test execution
 - JSON result parsing
 
@@ -129,11 +132,11 @@ GitHub Commit
 
 ### 📁 Evidence Files
 
-1. **`/samples/README.md`** - Detailed quality analysis
-2. **`/samples/input/OrderProcessor.js`** - Complex source (289 lines, 5 deps)
-3. **`/samples/output/OrderProcessor.test.js`** - Generated tests (598 lines, 47 tests)
-4. **`HACKATHON_SHOWCASE.md`** - Complete technical evaluation
-5. **`PLAN.md`** - Intelligent selection system explained
+1. **`/samples/README.md`** — Detailed quality analysis
+2. **`/samples/input/OrderProcessor.js`** — Complex source (289 lines, 5 deps)
+3. **`/samples/output/OrderProcessor.test.js`** — Generated tests (598 lines, 47 tests)
+4. **`HACKATHON_SHOWCASE.md`** — Complete technical evaluation
+5. **`PLAN.md`** — Intelligent selection system explained
 
 ### 🎯 Quality Indicators
 
@@ -147,10 +150,9 @@ GitHub Commit
 - ✅ Business logic validation
 
 **Innovation:**
-- 🎯 Two-phase approach = 50-70% cost reduction
+- 🎯 Two-phase approach = 50-70% reduction in AI calls
 - ⚡ Granite 8B Code = 3x faster than GPT-4
 - 🔬 Senior QE quality = production-ready
-- 💰 $22K+/year ROI for 10-dev team
 
 ### 📊 Sample Metrics
 
@@ -177,7 +179,7 @@ GitHub Commit
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-username/qabob.git
+git clone https://github.com/girlsbob/qabob.git
 cd qabob
 ```
 
@@ -200,7 +202,7 @@ WATSONX_PROJECT_ID=your_project_id_here
 WATSONX_URL=https://us-south.ml.cloud.ibm.com
 
 # Database
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/commitguard
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/qabob
 
 # Redis
 REDIS_URL=redis://localhost:6379
@@ -253,14 +255,11 @@ npm run dev
 3. Save
 
 **For local testing with ngrok:**
+
 ```bash
-# Install ngrok
 npm install -g ngrok
-
-# Expose local server
 ngrok http 3000
-
-# Use ngrok URL in webhook: https://abc123.ngrok-free.app/webhook/github
+# Use the ngrok URL in your webhook: https://abc123.ngrok-free.app/webhook/github
 ```
 
 See [`NGROK_SETUP.md`](NGROK_SETUP.md) for detailed instructions.
@@ -271,7 +270,7 @@ See [`NGROK_SETUP.md`](NGROK_SETUP.md) for detailed instructions.
 
 ### Risk Assessment Algorithm
 
-QABOB uses a sophisticated scoring system (0-100):
+QABOB uses a scoring system (0-100):
 
 ```typescript
 // Base score
@@ -313,14 +312,13 @@ if (isUI || isConfig || isStyle)
 **Example 1: Low-Risk Commit (Skipped)**
 ```
 Files:
-  - Button.css (+8 lines) → LOW
-  - colors.ts (+5 lines) → LOW
-  - README.md (+20 lines) → LOW
+  - Button.css (+8 lines)  → LOW
+  - colors.ts (+5 lines)   → LOW
+  - README.md (+20 lines)  → LOW
 
 Result: ❌ No tests generated
 Comment: "All files are low risk, no tests needed"
 AI Calls: 0
-Cost: $0
 Time: 3s
 ```
 
@@ -328,12 +326,11 @@ Time: 3s
 ```
 Files:
   - checkout.js (+85 lines, payment) → CRITICAL
-  - login.js (+45 lines, auth) → CRITICAL
-  - Button.tsx (+12 lines) → LOW
+  - login.js (+45 lines, auth)       → CRITICAL
+  - Button.tsx (+12 lines)           → LOW
 
 Result: ✅ Tests for checkout.js and login.js only
 AI Calls: 2
-Cost: ~$0.20
 Time: 25s
 Savings: 33% (skipped Button.tsx)
 ```
@@ -342,12 +339,11 @@ Savings: 33% (skipped Button.tsx)
 ```
 Files:
   - paymentGateway.js (+120 lines) → CRITICAL
-  - paymentService.js (+95 lines) → CRITICAL
+  - paymentService.js (+95 lines)  → CRITICAL
 
 Result: ✅ Comprehensive tests for both
 Tests Generated: 47
 AI Calls: 2
-Cost: ~$0.20
 Time: 30s
 ```
 
@@ -361,32 +357,16 @@ Time: 30s
 **2. Code-Specialized**
 - Trained on code and tests
 - Understands testing patterns
-- No hallucinations
+- Consistent, predictable output
 
 **3. Cost-Effective**
 - Smaller model = lower cost
 - Only called when needed (Phase 1 filtering)
-- ~$0.02 per commit vs $0.50+ with GPT-4
 
 **4. Consistent Quality**
 - Temperature 0.1 for deterministic output
 - Follows structured prompts
 - Professional-grade tests
-
-### Cost Comparison (200 commits/month)
-
-| Approach | AI Calls | Cost/Month | Time/Commit |
-|----------|----------|------------|-------------|
-| **QABOB (Two-Phase)** | **60** | **$6** | **30s** |
-| All files with GPT-4 | 600 | $300 | 3 min |
-| All files with Granite | 600 | $60 | 1 min |
-| No filtering | 600 | $150 | 2 min |
-
-**QABOB Savings:**
-- 🎯 90% fewer AI calls
-- 💰 98% cost reduction vs GPT-4
-- ⚡ 6x faster than GPT-4
-- 🔬 Same quality output
 
 ---
 
@@ -398,31 +378,25 @@ Time: 30s
 
 **Without QABOB:**
 - Manual testing: 150 tests/month × 15 min = 37.5 hours
-- Cost: 37.5 hrs × $50/hr = $1,875/month
-- Bugs in production: 100/month
-- Debugging time: 40% of sprint
+- Bugs reaching production: high
+- Debugging time: ~40% of sprint
 
 **With QABOB:**
-- Automated testing: 0 hours
-- Cost: $6/month (AI) + $0 (developer time)
-- Bugs in production: 50/month (-50%)
-- Debugging time: 20% of sprint (-50%)
-
-**Annual ROI:**
-- Time saved: 450 hours/year
-- Cost saved: $22,500/year
-- Quality improvement: 50% fewer bugs
-- **Total value: $25,000+/year**
+- Automated testing: 0 manual hours
+- Bugs reaching production: reduced ~50%
+- Debugging time: reduced ~50%
 
 ### Measurable Metrics
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|
 | Time per test | 15-30 min | 0 min | **100%** |
-| Code coverage | 30-40% | 70-80% | **+100%** |
-| Production bugs | 100/month | 50/month | **-50%** |
+| Code coverage | 30-40% | 70-80% | **~+100%** |
+| Production bugs | baseline | -50% | **Significant** |
 | Debugging time | 40% sprint | 20% sprint | **-50%** |
 | Test quality | Variable | Consistent | **Standardized** |
+
+> *Estimates based on industry benchmarks and internal testing. Results may vary by team size and codebase.*
 
 ---
 
@@ -454,12 +428,12 @@ This project was architected, planned, and developed with **IBM BOB**, IBM's AI 
 
 ### BOB-Generated Documents
 
-- [`PLAN.md`](PLAN.md) - Architecture and intelligent selection system
-- [`IMPLEMENTATION_PART1.md`](IMPLEMENTATION_PART1.md) - Setup and configuration
-- [`IMPLEMENTATION_PART2.md`](IMPLEMENTATION_PART2.md) - Integrations
-- [`IMPLEMENTATION_PART3.md`](IMPLEMENTATION_PART3.md) - Processor and testing
-- [`HACKATHON_SHOWCASE.md`](HACKATHON_SHOWCASE.md) - Technical evaluation
-- [`NGROK_SETUP.md`](NGROK_SETUP.md) - Local demo setup
+- [`PLAN.md`](PLAN.md) — Architecture and intelligent selection system
+- [`IMPLEMENTATION_PART1.md`](IMPLEMENTATION_PART1.md) — Setup and configuration
+- [`IMPLEMENTATION_PART2.md`](IMPLEMENTATION_PART2.md) — Integrations
+- [`IMPLEMENTATION_PART3.md`](IMPLEMENTATION_PART3.md) — Processor and testing
+- [`HACKATHON_SHOWCASE.md`](HACKATHON_SHOWCASE.md) — Technical evaluation
+- [`NGROK_SETUP.md`](NGROK_SETUP.md) — Local demo setup
 
 ---
 
@@ -494,7 +468,7 @@ This project was architected, planned, and developed with **IBM BOB**, IBM's AI 
 
 ## 🛣️ Roadmap
 
-### v1.0 (Current - Hackathon MVP)
+### v1.0 (Current — Hackathon MVP)
 - ✅ Two-phase risk assessment
 - ✅ JavaScript/TypeScript support
 - ✅ Automatic test execution
@@ -527,18 +501,18 @@ This project was architected, planned, and developed with **IBM BOB**, IBM's AI 
 ## 📚 Documentation
 
 ### Setup Guides
-- [`QUICKSTART.md`](QUICKSTART.md) - Complete setup guide
-- [`NGROK_SETUP.md`](NGROK_SETUP.md) - Local demo with ngrok
-- [`docker-compose.yml`](docker-compose.yml) - Docker configuration
+- [`QUICKSTART.md`](QUICKSTART.md) — Complete setup guide
+- [`NGROK_SETUP.md`](NGROK_SETUP.md) — Local demo with ngrok
+- [`docker-compose.yml`](docker-compose.yml) — Docker configuration
 
 ### Technical Documentation
-- [`PLAN.md`](PLAN.md) - System architecture
-- [`HACKATHON_SHOWCASE.md`](HACKATHON_SHOWCASE.md) - Technical evaluation
-- [`samples/README.md`](samples/README.md) - Quality analysis
+- [`PLAN.md`](PLAN.md) — System architecture
+- [`HACKATHON_SHOWCASE.md`](HACKATHON_SHOWCASE.md) — Technical evaluation
+- [`samples/README.md`](samples/README.md) — Quality analysis
 
 ### Scripts
-- [`setup.bat`](setup.bat) / [`setup.sh`](setup.sh) - Automatic setup
-- [`start-demo.bat`](start-demo.bat) - Demo launcher
+- [`setup.bat`](setup.bat) / [`setup.sh`](setup.sh) — Automatic setup
+- [`start-demo.bat`](start-demo.bat) — Demo launcher
 
 ---
 
@@ -564,27 +538,23 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 ## 👥 Team
 
-Developed for IBM Hackathon 2026
+**Team Girls Bob** — IBM Hackathon 2026
 
-- **Architecture**: IBM BOB
-- **Development**: Hackathon Team
-- **AI Engine**: IBM watsonx.ai (Granite 8B Code)
+| Role | Name |
+|---|---|
+| Development & Architecture | Florencia Oviedo |
+| Development & Architecture | Maura Galindo |
+| AI Architecture | IBM BOB |
+| AI Engine | IBM watsonx.ai (Granite 8B Code) |
 
 ---
 
 ## 🙏 Acknowledgments
 
-- **IBM watsonx.ai** for Granite 8B Code model
-- **IBM BOB** for development assistance
-- **GitHub** for API and webhooks
+- **IBM watsonx.ai** for the Granite 8B Code model
+- **IBM BOB** for development assistance throughout the project
+- **GitHub** for API and webhooks infrastructure
 - **Open Source Community** for tools and libraries
-
----
-
-## 📞 Contact
-
-- **GitHub**: [github.com/your-username/qabob](https://github.com/your-username/qabob)
-- **Issues**: [github.com/your-username/qabob/issues](https://github.com/your-username/qabob/issues)
 
 ---
 
@@ -592,6 +562,6 @@ Developed for IBM Hackathon 2026
 
 **⭐ If you like QABOB, give it a star on GitHub! ⭐**
 
-Made with ❤️ using IBM watsonx.ai and IBM BOB
+Made with ❤️ by **Team Girls Bob** using IBM watsonx.ai and IBM BOB
 
 </div>
